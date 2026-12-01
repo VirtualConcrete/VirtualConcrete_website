@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DumBO · Virtual Concrete</title>
+<meta name="description" content="Simulazione interattiva di un'installazione laser nella scansione 3D del DumBO.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js"}}</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<canvas id="view" aria-label="Simulazione laser 3D nel DumBO. Trascina per guardarti intorno, W A S D per muoverti."></canvas>
+
+<header>
+  <p><a href="../">← Virtual Concrete</a></p>
+  <h1>DumBO</h1>
+</header>
+
+<p id="status" role="status">Caricamento dello spazio…</p>
+
+<footer id="controls" hidden>
+  <p id="hint"></p>
+  <div class="row">
+    <button id="play" type="button">Pausa</button>
+    <label>Sequenza <select id="show"></select></label>
+    <input id="time" type="range" min="0" max="1" step="0.001" value="0" aria-label="Posizione nella sequenza">
+    <div id="views" role="group" aria-label="Punti di vista"></div>
+    <label>Luce ambiente <input id="room" type="range" min="0" max="1" step="0.01" value="0"></label>
+  </div>
+</footer>
+
+<noscript><p class="noscript">Questa simulazione richiede JavaScript. <a href="../">Torna a Virtual Concrete</a></p></noscript>
+
+<dialog id="warning">
+  <form method="dialog">
+    <h2>Luci lampeggianti</h2>
+    <p>Questa sequenza lampeggia più di tre volte al secondo. Può causare disturbi alle persone con epilessia fotosensibile.</p>
+    <button value="cancel" autofocus>Torna indietro</button>
+    <button value="play">Avvia la sequenza</button>
+  </form>
+</dialog>
+</body>
+</html>

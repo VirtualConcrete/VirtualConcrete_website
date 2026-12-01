@@ -8,11 +8,11 @@ import { loadShow } from './show.js';
 
 // URL options: ?show=neon  ?view=2  ?t=3.5 (starts paused)  ?quality=high|low  ?clean (no interface)
 const SHOWS = {
-  noise_gb_smooth: 'Drift',
-  bars_random: 'Bars',
-  sweep_fade: 'Sweep, trails',
-  sweep: 'Sweep',
-  noise_gb: 'Noise',
+  noise_gb_smooth: 'Deriva',
+  bars_random: 'Barre',
+  sweep_fade: 'Scansione con scie',
+  sweep: 'Scansione',
+  noise_gb: 'Rumore',
   neon: 'Neon',
 };
 const SAFE_FLASHES_PER_SECOND = 3; // WCAG 2.3.1
@@ -110,9 +110,9 @@ async function start() {
     layout.beams.flatMap((b) => [new THREE.Vector3(...b.a), new THREE.Vector3(...b.b)]));
   const middle = grid.getCenter(new THREE.Vector3());
   const views = [
-    { name: 'Front', ...layout.cameras[0] },
-    { name: 'Side', ...layout.cameras[1] },
-    { name: 'Below', position: [middle.x + 1.2, 1.1, middle.z], forward: [-0.55, 0.83, 0] },
+    { name: 'Fronte', ...layout.cameras[0] },
+    { name: 'Lato', ...layout.cameras[1] },
+    { name: 'Dal basso', position: [middle.x + 1.2, 1.1, middle.z], forward: [-0.55, 0.83, 0] },
   ];
 
   const glare = new Glare(renderer);
@@ -147,7 +147,7 @@ async function start() {
 
   function setPlaying(value) {
     playing = value;
-    $('play').textContent = playing ? 'Pause' : 'Play';
+    $('play').textContent = playing ? 'Pausa' : 'Riproduci';
   }
 
   function confirmFlashing() {
@@ -194,8 +194,8 @@ async function start() {
     $('views').append(button);
   });
   $('hint').textContent = touch
-    ? 'Drag to look · two fingers to move'
-    : 'Drag to look · W A S D to walk · Q E down / up · scroll to move';
+    ? 'Trascina per guardarti intorno · due dita per muoverti'
+    : 'Trascina per guardarti intorno · W A S D per camminare · Q E giù / su · rotellina per avanzare';
 
   const first = views[Number(params.get('view')) - 1] ?? views[0];
   nav.goTo(first.position, first.forward);
@@ -249,7 +249,7 @@ async function start() {
 
   canvas.addEventListener('webglcontextlost', () => {
     $('status').hidden = false;
-    $('status').textContent = 'The graphics context was lost. Reload the page to continue.';
+    $('status').textContent = 'Il contesto grafico è andato perso. Ricarica la pagina per continuare.';
   });
   canvas.addEventListener('webglcontextrestored', () => location.reload());
 
@@ -260,5 +260,5 @@ async function start() {
 start().catch((error) => {
   console.error(error);
   $('status').hidden = false;
-  $('status').textContent = 'Could not load the simulation. It needs a browser with WebGL 2.';
+  $('status').textContent = 'Impossibile caricare la simulazione: serve un browser con WebGL 2.';
 });

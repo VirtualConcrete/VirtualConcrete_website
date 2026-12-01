@@ -104,17 +104,18 @@
       <div class="work-head">
         <div>
           <p class="mono idx">02.1 // 04</p>
-          <h3 id="w1">Matrice Laser Architetturale (Ex Dumbo, Bologna)</h3>
+          <h3 id="w1"><a href="dumbo/">Matrice Laser Architetturale (Ex Dumbo, Bologna)</a></h3>
         </div>
         <p class="body work-sum">Progettazione esecutiva completata su coperture industriali con simulazione fotometrica e 3D integrale.</p>
       </div>
       <!-- Tavola 4 alone, full width; the render and the Tavola 0-B plate wait for the project page
            (assets/img/dumbo.*, assets/plates/zoom-01.svg; the 0-B legend markup is in draft_2).
            Grey at rest; while the mouse moves, the colours, title block and crosshair (site.js, .is-live).
+           The plate and the title open the 3D simulation in dumbo/ (the first site's viewer).
            The datasheet in one row just under it. Plates: tools/plate2svg.py from media/DumBO/ -->
       <div class="cells work-row work-full">
         <div class="cell work-media stage" data-stage>
-          <div class="media stage-view" tabindex="0" aria-label="Ex Dumbo, Tavola 4 · Zoom 02. Muovi il mouse per vedere layer e annotazioni.">
+          <a class="media stage-view" href="dumbo/" aria-label="Ex Dumbo, Tavola 4 · Zoom 02. Apri la simulazione 3D della matrice laser.">
             <figure class="frame is-active">
               <div class="plate" data-src="assets/plates/zoom-02.svg"></div>
               <figcaption class="info">
@@ -126,7 +127,7 @@
             </figure>
 
             <div class="xh" aria-hidden="true"><i class="xh-v"></i><i class="xh-h"></i><span class="xh-l"></span></div>
-          </div>
+          </a>
         </div>
       </div>
       <dl class="specs specs-row">
@@ -318,67 +319,18 @@
 
 </main>
 
-<!-- 07 // TECHNICAL INTAKE & COMMISSIONING FOOTER -->
+<!-- 07 // FOOTER: technical deck & contacts -->
 <footer class="intake" id="commission">
   <div class="wrap">
-    <div class="intake-grid">
-      <div class="intake-deck">
-        <h2>Studio capability &amp; technical deck</h2>
-        <!-- The dossier: put the PDF at this path -->
-        <a class="btn btn-secondary" href="assets/docs/virtual-concrete-technical-dossier.pdf" target="_blank" rel="noopener">Download technical dossier (PDF) <span aria-hidden="true">↗</span></a>
-        <dl class="specs contacts">
-          <div><dt>WEB</dt><dd>studio.virtualconcrete.eu</dd></div>
-          <div><dt>STUDIO</dt><dd>Bologna, Emilia-Romagna, IT</dd></div>
-        </dl>
-      </div>
-
-      <!-- data-endpoint: Giovanni's endpoint, still to set. Field names may need aligning to it. -->
-      <form class="form" id="contact-form" method="post" action="" data-endpoint="">
-        <div class="form-head">
-          <h2>Attiva uno studio di fattibilità preliminare</h2>
-          <p class="body">Richiedi una valutazione tecnica o un sopralluogo 3D per il tuo spazio o evento.</p>
-        </div>
-
-        <div class="field full">
-          <label for="f-name">Nome e Referente / Organizzazione <span class="req">(obbligatorio)</span></label>
-          <input id="f-name" name="name" type="text" required autocomplete="organization">
-        </div>
-        <div class="field">
-          <label for="f-email">Email Aziendale <span class="req">(obbligatorio)</span></label>
-          <input id="f-email" name="email" type="email" required autocomplete="email">
-        </div>
-        <div class="field">
-          <label for="f-sector">Ambito</label>
-          <select id="f-sector" name="sector">
-            <option>Contenitore Culturale / Venue</option>
-            <option>Spazio Industriale Riqualificato</option>
-            <option>Agenzia Creativa / Brand</option>
-            <option>Agenzia di Eventi</option>
-            <option>Altro</option>
-          </select>
-        </div>
-        <fieldset class="field full">
-          <legend>Tipologia Intervento</legend>
-          <div class="radios">
-            <label for="f-type-perm"><input id="f-type-perm" type="radio" name="type" value="Infrastruttura Permanente" checked><span>Infrastruttura Permanente</span></label>
-            <label for="f-type-temp"><input id="f-type-temp" type="radio" name="type" value="Allestimento Temporaneo / Pezzo Unico"><span>Allestimento Temporaneo / Pezzo Unico</span></label>
-          </div>
-        </fieldset>
-        <div class="field">
-          <label for="f-area">Metratura Indicativa (mq)</label>
-          <input id="f-area" name="area_sqm" type="text" inputmode="numeric">
-        </div>
-        <div class="field full">
-          <label for="f-notes">Note Tecniche o Link a Planimetrie / Rilievi <span class="req">(obbligatorio)</span></label>
-          <textarea id="f-notes" name="notes" rows="6" required></textarea>
-        </div>
-        <div class="hp" aria-hidden="true">
-          <label for="f-website">Lascia vuoto questo campo</label>
-          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
-        </div>
-        <button class="btn btn-primary submit" type="submit">Invia richiesta di fattibilità <span aria-hidden="true">→</span></button>
-        <p class="mono form-status" role="status"></p>
-      </form>
+    <div class="intake-deck">
+      <h2>Studio capability &amp; technical deck</h2>
+      <!-- The dossier: put the PDF at this path -->
+      <a class="btn btn-secondary" href="assets/docs/virtual-concrete-technical-dossier.pdf" target="_blank" rel="noopener">Download technical dossier (PDF) <span aria-hidden="true">↗</span></a>
+      <dl class="specs contacts">
+        <div><dt>EMAIL</dt><dd><a href="mailto:studio@virtualconcrete.eu">studio@virtualconcrete.eu</a></dd></div>
+        <div><dt>WEB</dt><dd>studio.virtualconcrete.eu</dd></div>
+        <div><dt>STUDIO</dt><dd>Bologna, Emilia-Romagna, IT</dd></div>
+      </dl>
     </div>
 
     <div class="mono foot-row">
